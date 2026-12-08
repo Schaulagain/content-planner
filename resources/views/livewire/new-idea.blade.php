@@ -24,6 +24,8 @@
         <p x-show="locationNote" x-text="locationNote" class="px-1 text-xs text-muted" x-cloak></p>
         @error('place') <p class="px-1 text-xs text-bad">{{ $message }}</p> @enderror
 
+        <x-kind-picker />
+
         <textarea wire:model="caption" rows="2" placeholder="A thought about this place (the caption)" aria-label="Caption"
                   class="w-full rounded-2xl border border-line/70 bg-card px-4 py-3 text-base outline-none focus:border-ink/40"></textarea>
 

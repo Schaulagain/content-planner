@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\Kind;
 use App\Enums\Platform;
 use App\Enums\Stage;
 use App\Livewire\Week;
@@ -39,6 +40,19 @@ class WeekTest extends TestCase
             ->assertSee('2 of 3');
     }
 
+    public function test_adds_up_this_weeks_views_by_kind(): void
+    {
+        $this->postIdea('Annapurna', '2026-11-03 19:00', Kind::Nature)->stats()->update(['views' => 1200, 'recorded_at' => now()]);
+        $this->postIdea('Phewa Lake', '2026-11-05 19:00', Kind::Nature)->stats()->update(['views' => 500, 'recorded_at' => now()]);
+        $this->postIdea('Me at Nagarkot', '2026-11-06 19:00', Kind::Me)->stats()->update(['views' => 300, 'recorded_at' => now()]);
+        $this->postIdea('Last week', '2026-11-01 19:00', Kind::Place)->stats()->update(['views' => 9000, 'recorded_at' => now()]);
+
+        Livewire::test(Week::class)
+            ->assertSeeInOrder(['Nature', '2 posts', '1,700 views'])
+            ->assertSeeInOrder(['Me', '1 post', '300 views'])
+            ->assertDontSee('9,000');
+    }
+
     public function test_saving_the_learning_keeps_one_review_per_week(): void
     {
         Livewire::test(Week::class)
@@ -63,10 +77,10 @@ class WeekTest extends TestCase
         Livewire::test(Week::class)->assertSee('Shorter clips get watched to the end.');
     }
 
-    private function postIdea(string $place, string $at): void
+    private function postIdea(string $place, string $at, ?Kind $kind = null): Post
     {
-        Post::publish(
-            Idea::factory()->create(['place' => $place, 'stage' => Stage::Edited]),
+        return Post::publish(
+            Idea::factory()->create(['place' => $place, 'kind' => $kind, 'stage' => Stage::Edited]),
             'A caption',
             [Platform::TikTok],
             Carbon::parse($at, 'Asia/Kathmandu'),

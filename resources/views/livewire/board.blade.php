@@ -28,7 +28,12 @@
                                         <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-band text-muted"><x-icon name="image" class="size-5" /></span>
                                     @endif
                                     <span class="min-w-0">
-                                        <span class="block truncate text-sm font-medium">{{ $idea->place }}@if ($idea->post?->series_number) <span class="text-muted">#{{ $idea->post->series_number }}</span>@endif</span>
+                                        <span class="flex min-w-0 items-center gap-1.5">
+                                            <span class="truncate text-sm font-medium">{{ $idea->place }}@if ($idea->post?->series_number) <span class="text-muted">#{{ $idea->post->series_number }}</span>@endif</span>
+                                            @if ($idea->kind)
+                                                <span class="shrink-0 rounded-full bg-band px-2 py-0.5 text-[10px] font-medium text-muted">{{ $idea->kind->label() }}</span>
+                                            @endif
+                                        </span>
                                         @if ($idea->caption)
                                             <span class="block truncate text-xs text-muted">{{ $idea->caption }}</span>
                                         @endif

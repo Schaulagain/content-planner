@@ -2,8 +2,10 @@
 
 namespace App\Livewire;
 
+use App\Enums\Kind;
 use App\Models\Idea;
 use App\Models\Series;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -16,6 +18,8 @@ class NewIdea extends Component
     use WithFileUploads;
 
     public string $place = '';
+
+    public string $kind = '';
 
     public string $caption = '';
 
@@ -35,6 +39,7 @@ class NewIdea extends Component
     {
         $this->validate([
             'place' => ['required', 'string', 'max:120'],
+            'kind' => ['nullable', Rule::enum(Kind::class)],
             'caption' => ['nullable', 'string', 'max:300'],
             'notes' => ['nullable', 'string', 'max:2000'],
             'seriesId' => ['nullable', 'exists:series,id'],
@@ -51,6 +56,7 @@ class NewIdea extends Component
 
         Idea::create([
             'place' => trim($this->place),
+            'kind' => $this->kind ?: null,
             'caption' => trim($this->caption) ?: null,
             'notes' => trim($this->notes) ?: null,
             'series_id' => $seriesId,

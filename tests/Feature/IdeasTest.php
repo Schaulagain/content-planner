@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\Kind;
 use App\Enums\Stage;
 use App\Livewire\Board;
 use App\Livewire\NewIdea;
@@ -43,6 +44,28 @@ class IdeasTest extends TestCase
         Livewire::test(Board::class)->assertSee('Boudhanath');
     }
 
+    public function test_a_new_idea_keeps_its_kind(): void
+    {
+        Livewire::test(NewIdea::class)
+            ->set('place', 'Annapurna from Poon Hill')
+            ->set('kind', 'nature')
+            ->call('save')
+            ->assertHasNoErrors();
+
+        $this->assertSame(Kind::Nature, Idea::sole()->kind);
+    }
+
+    public function test_a_new_idea_only_takes_a_known_kind(): void
+    {
+        Livewire::test(NewIdea::class)
+            ->set('place', 'Thamel')
+            ->set('kind', 'vlog')
+            ->call('save')
+            ->assertHasErrors('kind');
+
+        $this->assertSame(0, Idea::count());
+    }
+
     public function test_an_idea_can_start_a_new_series(): void
     {
         Livewire::test(NewIdea::class)
@@ -82,6 +105,19 @@ class IdeasTest extends TestCase
         $this->assertSame('Nobody here is in a hurry.', $idea->caption);
         $this->assertSame('Boats start at 5:30.', $idea->notes);
         $this->assertTrue($idea->series->is($series));
+    }
+
+    public function test_an_older_idea_can_be_given_a_kind(): void
+    {
+        $idea = Idea::factory()->create(['place' => 'Boudhanath', 'kind' => null]);
+
+        Livewire::test(ShowIdea::class, ['idea' => $idea])
+            ->assertSet('kind', '')
+            ->set('kind', 'place')
+            ->call('saveDetails')
+            ->assertHasNoErrors();
+
+        $this->assertSame(Kind::Place, $idea->refresh()->kind);
     }
 
     public function test_deleting_an_idea_removes_its_photo(): void

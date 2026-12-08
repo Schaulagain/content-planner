@@ -8,6 +8,17 @@
         @endfor
     </div>
 
+    @if (count($byKind) > 0)
+        <ul class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            @foreach ($byKind as $group)
+                <li class="rounded-2xl bg-band/60 px-3 py-2">
+                    <span class="block text-xs font-medium">{{ $group['label'] }}</span>
+                    <span class="block text-[11px] text-muted tabular-nums">{{ $group['posts'] }} {{ Str::plural('post', $group['posts']) }} · {{ number_format($group['views']) }} views</span>
+                </li>
+            @endforeach
+        </ul>
+    @endif
+
     <ul class="mt-5 space-y-2">
         @forelse ($posts as $post)
             <li wire:key="post-{{ $post->id }}">

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\Kind;
 use App\Enums\Stage;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -11,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\Storage;
 
 /** Something worth filming. Every video starts as one. */
-#[Fillable(['place', 'caption', 'notes', 'series_id', 'stage', 'photo_path', 'latitude', 'longitude'])]
+#[Fillable(['place', 'kind', 'caption', 'notes', 'series_id', 'stage', 'photo_path', 'latitude', 'longitude'])]
 class Idea extends Model
 {
     use HasFactory;
@@ -24,6 +25,7 @@ class Idea extends Model
     {
         return [
             'stage' => Stage::class,
+            'kind' => Kind::class,
             'latitude' => 'float',
             'longitude' => 'float',
         ];

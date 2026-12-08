@@ -12,6 +12,7 @@
             <input type="text" wire:model="place" aria-label="Place"
                    class="w-full rounded-2xl border border-line/70 bg-card px-4 py-3 text-base outline-none focus:border-ink/40">
             @error('place') <p class="px-1 text-xs text-bad">{{ $message }}</p> @enderror
+            <x-kind-picker />
             <textarea wire:model="caption" rows="2" aria-label="Caption" placeholder="Caption"
                       class="w-full rounded-2xl border border-line/70 bg-card px-4 py-3 text-base outline-none focus:border-ink/40"></textarea>
             <textarea wire:model="notes" rows="3" aria-label="Notes" placeholder="Notes"
@@ -29,7 +30,7 @@
         </form>
     @else
         <div class="flex items-center justify-between">
-            <p class="flex items-center gap-1.5 text-xs font-medium text-muted"><x-icon :name="$idea->stage->icon()" class="size-3.5" />{{ $idea->stage->label() }}</p>
+            <p class="flex items-center gap-1.5 text-xs font-medium text-muted"><x-icon :name="$idea->stage->icon()" class="size-3.5" />{{ $idea->stage->label() }}@if ($idea->kind) · {{ $idea->kind->label() }}@endif</p>
             <button wire:click="$set('editing', true)" class="press text-xs font-medium text-muted hover:text-ink">Edit</button>
         </div>
         <h1 class="pt-1 text-2xl font-semibold tracking-tight">{{ $idea->heading() }}</h1>

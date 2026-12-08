@@ -12,6 +12,10 @@ _Avoid_: draft, concept
 Where an idea is on its way to being posted: idea, filmed, edited, posted or reviewed.
 _Avoid_: status, column
 
+**Kind**:
+What a clip shows: Nature (mountains, rivers, weather), Place (somewhere with people and a name, like Boudhanath) or Me. An idea can have no kind yet.
+_Avoid_: category, type, tag
+
 **Series**:
 A named run of related videos, numbered in the order they're posted, like "Places that make you slow down #3".
 _Avoid_: playlist, category

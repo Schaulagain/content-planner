@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Enums\Kind;
 use App\Enums\Platform;
 use App\Models\Idea;
 use App\Models\Post;
@@ -20,6 +21,8 @@ class ShowIdea extends Component
     public bool $editing = false;
 
     public string $place = '';
+
+    public string $kind = '';
 
     public string $caption = '';
 
@@ -50,6 +53,7 @@ class ShowIdea extends Component
     {
         $this->validate([
             'place' => ['required', 'string', 'max:120'],
+            'kind' => ['nullable', Rule::enum(Kind::class)],
             'caption' => ['nullable', 'string', 'max:300'],
             'notes' => ['nullable', 'string', 'max:2000'],
             'seriesId' => ['nullable', 'exists:series,id'],
@@ -57,6 +61,7 @@ class ShowIdea extends Component
 
         $this->idea->update([
             'place' => trim($this->place),
+            'kind' => $this->kind ?: null,
             'caption' => trim($this->caption) ?: null,
             'notes' => trim($this->notes) ?: null,
             'series_id' => $this->seriesId,
@@ -133,6 +138,7 @@ class ShowIdea extends Component
     private function fillDetails(): void
     {
         $this->place = $this->idea->place;
+        $this->kind = (string) $this->idea->kind?->value;
         $this->caption = (string) $this->idea->caption;
         $this->notes = (string) $this->idea->notes;
         $this->seriesId = $this->idea->series_id;
